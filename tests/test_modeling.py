@@ -1,7 +1,7 @@
 import pandas as pd
 from inspect import signature
 
-from ds_system.modeling import build_preprocessor, select_model
+from ds_system.modeling import build_preprocessor, select_model, _logistic_supports_alpha
 
 
 def sample_data():
@@ -14,6 +14,10 @@ def test_preprocessing_is_inside_fitted_model_pipeline():
     X, y = sample_data()
     result = select_model(X, y, ["age"], ["city"])
     assert list(result.pipeline.named_steps) == ["preprocess", "model"]
+    assert result.model_name in {"LogisticRegression", "RandomForestClassifier"}
+    assert set(result.candidate_scores) == {"LogisticRegression", "RandomForestClassifier"}
+    regularization_key = "model__alpha" if _logistic_supports_alpha() else "model__C"
+    assert regularization_key in result.best_params
     assert "imputer" in result.pipeline.named_steps["preprocess"].transformers_[0][1].named_steps
     assert "one_hot" in result.pipeline.named_steps["preprocess"].transformers_[1][1].named_steps
 

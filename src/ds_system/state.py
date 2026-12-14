@@ -12,7 +12,10 @@ class DataScienceState(TypedDict, total=False):
     target: str
     random_state: int
     task: str
+    dataset_config: Any
     plan: list[str]
+    plan_source: str
+    planner_message: str | None
     profile: dict[str, Any]
     dataframe: pd.DataFrame
     feature_names: list[str]
@@ -25,4 +28,6 @@ class DataScienceState(TypedDict, total=False):
     pipeline: Any
     selection_summary: dict[str, Any]
     metrics: dict[str, float]
+    diagnostics: dict[str, Any]
+    critique: dict[str, Any]
     errors: list[str]
